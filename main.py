@@ -99,6 +99,18 @@ def run_app():
         )
         st.altair_chart(chart, use_container_width=True)
 
+class Crazyball(Cannonball):
+    def __init__(self, x):
+        super().__init__(self, x)
+
+    def move(self, sec, grav):
+        dx = self._vx * sec
+        dy = self._vy * sec
+
+        self._vy = self._vy - grav * sec
+
+        self._x = self._x + dx
+        self._y = self._y + dy
 
 if __name__ == "__main__":
     run_app()
